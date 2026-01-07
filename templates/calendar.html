@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}{{ year }}年{{ month }}月{% endblock %}
+
+{% block head %}
+<style>
+    nav {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        a {
+            display: flex;
+        }
+        h2 {
+            display: block;
+            width: 6em;
+            text-align: center;
+
+            margin: 0;
+        }
+    }
+    ol.calendar {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        border-top: 1px solid #ddd;
+        border-left: 1px solid #ddd;
+
+        padding: 0px;
+        margin: 0px;
+        list-style: none;
+
+        li {
+            border-right: 1px solid #ddd;
+            border-bottom: 1px solid #ddd;
+            position: relative;
+            overflow: hidden;
+            aspect-ratio: 1 / 1;
+
+            & > span {
+                content: counter(day);
+                position: absolute;
+                top: 0;
+                left: 0;
+                background: rgba(255, 255, 255, 0.7);
+                padding: 2px 5px;
+                font-weight: bold;
+                z-index: 10;
+            }
+
+            img {
+                width: 100%;
+                height: 100%;
+                display: block;
+                object-fit: cover;
+            }
+        }
+    }
+    a#now {
+        display: block;
+        width: fit-content;
+        float: right;
+    }
+    @media (max-width: 900px) {
+        .month-nav {
+            flex: none;
+        }
+        a#now {
+            flex: none;
+            margin-left: 1.5em;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block nav %}
+<nav>
+    <a href="/{{ prev_year }}/{{ prev_month }}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="icon">
+            <path d="M15 6l-6 6l6 6" />
+        </svg>
+    </a>
+    <h2>{{ year }}年{{ month }}月</h2>
+    <a href="/{{ next_year }}/{{ next_month }}">
+        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" class="icon">
+            <path d="M9 6l6 6l-6 6" />
+        </svg>
+    </a>
+</nav>
+<div>
+    <a href="/" id="now">今月</a>
+</div>
+{% endblock %}
+
+{% block content %}
+    <ol class="calendar">
+        {% for day in days %}
+            <li>
+                {% if day.day > 0 %}
+                    <span>{{ day.day }}</span>
+                    {% if let Some(thumb) = day.thumbnail %}
+                        <a href="/{{ year }}/{{ month }}/{{ day.day }}">
+                            <img src="{{ thumb }}" alt="{{ year }}-{{ month }}-{{ day.day }}">
+                        </a>
+                    {% endif %}
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ol>
+{% endblock %}

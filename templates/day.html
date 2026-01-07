@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}{{ year }}年{{ month }}月{{ day }}日{% endblock %}
+
+{% block head %}
+<style>
+    .day-header {
+        margin-bottom: 20px;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <div class="day-header">
+        <h2>{{ year }}年{{ month }}月{{ day }}日</h2>
+        <a href="/{{ year }}/{{ month }}">&lt; カレンダーに戻る</a>
+    </div>
+
+    <div class="photo-list">
+        {% for photo in photos %}
+            <div class="photo-item">
+                <a href="{{ photo }}" target="_blank">
+                    <img src="{{ photo }}" loading="lazy">
+                </a>
+            </div>
+        {% endfor %}
+    </div>
+
+    {% if photos.is_empty() %}
+        <p>No photos for this day.</p>
+    {% endif %}
+{% endblock %}
